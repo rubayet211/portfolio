@@ -26,7 +26,7 @@ export const siteContent = {
       "Chrome Extension Developer",
       "Remote Software Engineer",
     ],
-    ogImage: "/og.png",
+    ogImage: "/opengraph-image",
   },
   person: {
     name: "Rhyme Rubayet",
@@ -36,7 +36,7 @@ export const siteContent = {
     email: "rhymezrubayet@gmail.com",
     phone: "+8801795628029",
     location: "Dhaka, Bangladesh (Remote-ready)",
-    currentCompany: "ComboKid (Hong Kong)",
+    currentCompany: "Axinofy",
     education: "B.Sc. in Computer Science & Engineering (Software Engineering major), AIUB (2020–2024)",
     cgpa: "3.91 / 4.00",
     experiencePeriod: "March 2024 – September 2026",

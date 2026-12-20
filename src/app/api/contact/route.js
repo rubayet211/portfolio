@@ -7,6 +7,16 @@ const ipRequests = new Map();
 
 function checkRateLimit(ip) {
   const now = Date.now();
+  if (ipRequests.size > 500) {
+    for (const [key, timestamps] of ipRequests.entries()) {
+      const fresh = timestamps.filter((ts) => now - ts < RATE_LIMIT_WINDOW_MS);
+      if (fresh.length === 0) {
+        ipRequests.delete(key);
+      } else {
+        ipRequests.set(key, fresh);
+      }
+    }
+  }
   const history = (ipRequests.get(ip) || []).filter((ts) => now - ts < RATE_LIMIT_WINDOW_MS);
   if (history.length >= RATE_LIMIT_MAX) {
     return false;

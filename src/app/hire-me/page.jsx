@@ -30,7 +30,10 @@ export default function HireMePage() {
   return (
     <div className="page-shell">
       <div className="container-shell">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profileJsonLd) }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(profileJsonLd).replace(/</g, "\\u003c") }}
+        />
         <header className="max-w-3xl border-b border-line pb-10">
           <p className="eyebrow">For Hiring Managers & Engineering Teams</p>
           <h1 className="mt-4 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">

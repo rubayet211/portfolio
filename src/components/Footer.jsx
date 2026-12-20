@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Github, Globe, Linkedin, Twitter } from "lucide-react";
 import { navigationItems, siteContent } from "@/content/site";
 import ResumeLink from "@/components/ResumeLink";
+import { TrackedAnchor } from "@/components/TrackedLink";
 
 const socialIcons = {
   GitHub: Github,
@@ -58,7 +59,7 @@ export default function Footer() {
               {siteContent.socialLinks.map((link) => {
                 const Icon = socialIcons[link.label] || Globe;
                 return (
-                  <a
+                  <TrackedAnchor
                     key={link.label}
                     href={link.href}
                     target="_blank"
@@ -66,9 +67,11 @@ export default function Footer() {
                     className="social-link"
                     aria-label={link.label}
                     title={link.label}
+                    eventName={link.label === "GitHub" ? "github_click" : "social_click"}
+                    eventProps={{ target: link.label, source: "footer" }}
                   >
                     <Icon className="h-4 w-4" aria-hidden="true" />
-                  </a>
+                  </TrackedAnchor>
                 );
               })}
             </div>

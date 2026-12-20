@@ -8,6 +8,7 @@ import {
   CONTACT_INITIAL_VALUES,
   getPublicEmailJsConfig,
   PROJECT_TYPES,
+  resolveInitialProjectType,
   TIMELINES,
   validateContactForm,
 } from "@/lib/contactForm";
@@ -21,17 +22,7 @@ export default function ContactForm({ initialIntent = "project", initialService 
   const [values, setValues] = useState(() => ({
     ...CONTACT_INITIAL_VALUES,
     intent: initialIntent === "role" ? "role" : "project",
-    projectType: initialService && PROJECT_TYPES.some((t) => t.value === initialService)
-      ? initialService
-      : initialService === "saas-mvp-development"
-        ? "saas-mvp"
-        : initialService === "ai-integration-automation"
-          ? "ai-workflow"
-          : initialService === "browser-extension-development"
-            ? "browser-extension"
-            : initialService === "ongoing-product-engineering"
-              ? "ongoing-engineering"
-              : CONTACT_INITIAL_VALUES.projectType,
+    projectType: resolveInitialProjectType(initialService),
   }));
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
@@ -43,10 +34,12 @@ export default function ContactForm({ initialIntent = "project", initialService 
   const emailJsConfig = getPublicEmailJsConfig();
 
   useEffect(() => {
-    if (initialIntent === "role" || initialIntent === "project") {
-      setValues((curr) => ({ ...curr, intent: initialIntent }));
-    }
-  }, [initialIntent]);
+    setValues((curr) => ({
+      ...curr,
+      intent: initialIntent === "role" ? "role" : "project",
+      ...(initialService ? { projectType: resolveInitialProjectType(initialService) } : {}),
+    }));
+  }, [initialIntent, initialService]);
 
   const setFieldError = (fieldName, nextValues) => {
     const validation = validateContactForm(nextValues);
@@ -88,6 +81,14 @@ export default function ContactForm({ initialIntent = "project", initialService 
     }
   };
 
+  const resetSuccessState = (channel, intent) => {
+    setValues((curr) => ({ ...CONTACT_INITIAL_VALUES, intent: curr.intent }));
+    setErrors({});
+    setTouched({});
+    setStatus({ type: "success", message: siteContent.contact.successMessage });
+    trackEvent("contact_submit_success", { channel, intent });
+  };
+
   const handleSubmit = async (event) => {
     event.preventDefault();
     if (isSending) return;
@@ -111,23 +112,38 @@ export default function ContactForm({ initialIntent = "project", initialService 
     setStatus({ type: "idle", message: "" });
 
     try {
-      // 1. Try first-party server endpoint (/api/contact)
-      const apiRes = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(validation.values),
-      });
+      // 1. Try first-party server endpoint (/api/contact), handling network rejections separately
+      let apiRes = null;
+      let apiJson = {};
+      try {
+        apiRes = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(validation.values),
+        });
+        apiJson = await apiRes.json().catch(() => ({}));
+      } catch {
+        apiRes = null;
+      }
 
-      if (apiRes.ok) {
-        setValues((curr) => ({ ...CONTACT_INITIAL_VALUES, intent: curr.intent }));
-        setErrors({});
-        setTouched({});
-        setStatus({ type: "success", message: siteContent.contact.successMessage });
-        trackEvent("contact_submit_success", { channel: "api", intent: validation.values.intent });
+      if (apiRes?.ok) {
+        resetSuccessState("api", validation.values.intent);
         return;
       }
 
-      // 2. Fallback to EmailJS if configured via direct NEXT_PUBLIC_EMAILJS_* literals
+      // Do not bypass server validation (400) or rate limiting (429) via EmailJS fallback
+      if (apiRes && (apiRes.status === 400 || apiRes.status === 429)) {
+        if (apiRes.status === 400 && apiJson.errors) {
+          setErrors(apiJson.errors);
+        }
+        setStatus({
+          type: "error",
+          message: apiJson.error || siteContent.contact.errorMessage,
+        });
+        return;
+      }
+
+      // 2. Fallback to EmailJS on network failure or unconfigured/unavailable server delivery
       if (emailJsConfig.isConfigured) {
         const v = validation.values;
         const formattedMessage =
@@ -149,20 +165,16 @@ export default function ContactForm({ initialIntent = "project", initialService 
           { publicKey: emailJsConfig.publicKey }
         );
 
-        setValues((curr) => ({ ...CONTACT_INITIAL_VALUES, intent: curr.intent }));
-        setErrors({});
-        setTouched({});
-        setStatus({ type: "success", message: siteContent.contact.successMessage });
-        trackEvent("contact_submit_success", { channel: "emailjs", intent: v.intent });
+        resetSuccessState("emailjs", v.intent);
         return;
       }
 
-      const apiJson = await apiRes.json().catch(() => ({}));
       setStatus({
         type: "error",
-        message: apiJson.code === "SERVER_DELIVERY_UNCONFIGURED"
-          ? `${siteContent.contact.missingConfigMessage} (${siteContent.person.email})`
-          : apiJson.error || siteContent.contact.errorMessage,
+        message:
+          apiJson.code === "SERVER_DELIVERY_UNCONFIGURED"
+            ? `${siteContent.contact.missingConfigMessage} (${siteContent.person.email})`
+            : apiJson.error || siteContent.contact.errorMessage,
       });
     } catch {
       setStatus({ type: "error", message: siteContent.contact.errorMessage });
@@ -175,6 +187,10 @@ export default function ContactForm({ initialIntent = "project", initialService 
   const mailtoSubject = encodeURIComponent(
     values.subject || (isProject ? "Project inquiry" : "Engineering role inquiry")
   );
+  const showNameError = Boolean(touched.from_name && errors.from_name);
+  const showEmailError = Boolean(touched.from_email && errors.from_email);
+  const showSubjectError = Boolean(touched.subject && errors.subject);
+  const showMessageError = Boolean(touched.message && errors.message);
 
   return (
     <div className="grid gap-8 lg:grid-cols-[0.92fr_1.08fr]">
@@ -246,7 +262,7 @@ export default function ContactForm({ initialIntent = "project", initialService 
             <legend className="text-sm font-semibold text-foreground">What are you reaching out about?</legend>
             <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
               <label
-                className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border px-4 py-3 text-sm transition ${
+                className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border px-4 py-3 text-sm transition ${
                   isProject ? "border-[var(--color-accent)] bg-white/[0.04] text-foreground" : "border-line bg-background text-muted"
                 }`}
               >
@@ -261,7 +277,7 @@ export default function ContactForm({ initialIntent = "project", initialService 
                 <span>Freelance / MVP / Consulting</span>
               </label>
               <label
-                className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border px-4 py-3 text-sm transition ${
+                className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border px-4 py-3 text-sm transition ${
                   !isProject ? "border-[var(--color-accent)] bg-white/[0.04] text-foreground" : "border-line bg-background text-muted"
                 }`}
               >
@@ -306,12 +322,12 @@ export default function ContactForm({ initialIntent = "project", initialService 
                 value={values.from_name}
                 onChange={handleChange}
                 onBlur={handleBlur}
-                aria-invalid={touched.from_name && errors.from_name ? "true" : "false"}
-                aria-describedby={errors.from_name ? "from_name-error" : undefined}
+                aria-invalid={showNameError ? "true" : "false"}
+                aria-describedby={showNameError ? "from_name-error" : undefined}
                 className="min-h-12 rounded-md border border-line bg-background px-3.5 py-2.5 text-base text-foreground focus-visible:outline-none"
                 placeholder="Jane Doe"
               />
-              {touched.from_name && errors.from_name ? (
+              {showNameError ? (
                 <p id="from_name-error" className="text-sm text-[var(--color-danger)]">
                   {errors.from_name}
                 </p>
@@ -334,12 +350,12 @@ export default function ContactForm({ initialIntent = "project", initialService 
                 value={values.from_email}
                 onChange={handleChange}
                 onBlur={handleBlur}
-                aria-invalid={touched.from_email && errors.from_email ? "true" : "false"}
-                aria-describedby={errors.from_email ? "from_email-error" : undefined}
+                aria-invalid={showEmailError ? "true" : "false"}
+                aria-describedby={showEmailError ? "from_email-error" : undefined}
                 className="min-h-12 rounded-md border border-line bg-background px-3.5 py-2.5 text-base text-foreground focus-visible:outline-none"
                 placeholder="you@company.com"
               />
-              {touched.from_email && errors.from_email ? (
+              {showEmailError ? (
                 <p id="from_email-error" className="text-sm text-[var(--color-danger)]">
                   {errors.from_email}
                 </p>
@@ -348,8 +364,8 @@ export default function ContactForm({ initialIntent = "project", initialService 
           </div>
 
           {isProject ? (
-            <div className="mt-5 grid gap-5 sm:grid-cols-3">
-              <div className="flex flex-col gap-1.5">
+            <div className="mt-5 grid gap-5 sm:grid-cols-2">
+              <div className="flex flex-col gap-1.5 sm:col-span-2">
                 <label htmlFor="projectType" className="text-sm font-medium text-foreground">
                   Project type
                 </label>
@@ -421,14 +437,14 @@ export default function ContactForm({ initialIntent = "project", initialService 
               value={values.subject}
               onChange={handleChange}
               onBlur={handleBlur}
-              aria-invalid={touched.subject && errors.subject ? "true" : "false"}
-              aria-describedby={errors.subject ? "subject-error" : undefined}
+              aria-invalid={showSubjectError ? "true" : "false"}
+              aria-describedby={showSubjectError ? "subject-error" : undefined}
               className="min-h-12 rounded-md border border-line bg-background px-3.5 py-2.5 text-base text-foreground focus-visible:outline-none"
               placeholder={
                 isProject ? "e.g. SaaS MVP for booking & bKash/Stripe" : "e.g. Senior Full-Stack Product Engineer at Acme"
               }
             />
-            {touched.subject && errors.subject ? (
+            {showSubjectError ? (
               <p id="subject-error" className="text-sm text-[var(--color-danger)]">
                 {errors.subject}
               </p>
@@ -453,12 +469,12 @@ export default function ContactForm({ initialIntent = "project", initialService 
               value={values.message}
               onChange={handleChange}
               onBlur={handleBlur}
-              aria-invalid={touched.message && errors.message ? "true" : "false"}
-              aria-describedby={errors.message ? "message-hint message-error" : "message-hint"}
+              aria-invalid={showMessageError ? "true" : "false"}
+              aria-describedby={showMessageError ? "message-hint message-error" : "message-hint"}
               className="rounded-md border border-line bg-background px-3.5 py-2.5 text-base text-foreground focus-visible:outline-none"
               placeholder="Write a few sentences..."
             />
-            {touched.message && errors.message ? (
+            {showMessageError ? (
               <p id="message-error" className="text-sm text-[var(--color-danger)]">
                 {errors.message}
               </p>

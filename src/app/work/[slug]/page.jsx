@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ExternalLink, Github, Lock } from "lucide-react";
 import ProjectMedia from "@/components/ProjectMedia";
+import { CaseStudyViewTracker, TrackedAnchor } from "@/components/TrackedLink";
 import { getProjectBySlug, projects } from "@/content/projects";
 import { getServiceBySlug } from "@/content/services";
 import { buildPageMetadata, getSiteUrl } from "@/lib/metadata";
@@ -21,6 +22,7 @@ export async function generateMetadata({ params }) {
     title: `${project.name} — Case Study`,
     description: project.valueProposition,
     path: `/work/${project.slug}`,
+    image: project.media?.desktopImage,
   });
 }
 
@@ -56,7 +58,11 @@ export default async function CaseStudyPage({ params }) {
   return (
     <div className="page-shell">
       <div className="container-shell">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd) }} />
+        <CaseStudyViewTracker slug={project.slug} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd).replace(/</g, "\\u003c") }}
+        />
 
         <Link href="/work" className="inline-flex min-h-11 items-center gap-2 text-sm text-muted hover:text-foreground">
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -76,26 +82,30 @@ export default async function CaseStudyPage({ params }) {
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
             {project.productionUrl && !isPaused ? (
-              <a
+              <TrackedAnchor
                 href={project.productionUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="primary-button"
+                eventName="live_product_click"
+                eventProps={{ slug: project.slug }}
               >
                 Visit live product
                 <ExternalLink className="h-4 w-4" aria-hidden="true" />
-              </a>
+              </TrackedAnchor>
             ) : null}
             {isPublicRepo ? (
-              <a
+              <TrackedAnchor
                 href={project.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="secondary-button"
+                eventName="github_click"
+                eventProps={{ slug: project.slug }}
               >
                 <Github className="h-4 w-4" aria-hidden="true" />
                 View repository
-              </a>
+              </TrackedAnchor>
             ) : (
               <span className="inline-flex items-center gap-1.5 rounded-md border border-line px-3 py-2 text-xs text-muted">
                 <Lock className="h-3.5 w-3.5" aria-hidden="true" />

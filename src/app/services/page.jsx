@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { TrackedNextLink } from "@/components/TrackedLink";
 import { services } from "@/content/services";
 import { getProjectBySlug } from "@/content/projects";
 import { buildPageMetadata } from "@/lib/metadata";
@@ -45,13 +46,15 @@ export default function ServicesPage() {
                       <strong className="text-foreground">Who it is for:</strong> {service.audience}
                     </p>
                   </div>
-                  <Link
+                  <TrackedNextLink
                     href={`/contact?intent=project&service=${service.slug}`}
                     className="primary-button shrink-0"
+                    eventName="service_inquiry_click"
+                    eventProps={{ service: service.slug }}
                   >
                     {service.ctaLabel}
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
+                  </TrackedNextLink>
                 </div>
 
                 <div className="mt-6 grid gap-8 lg:grid-cols-3">

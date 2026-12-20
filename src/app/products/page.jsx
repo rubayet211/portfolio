@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import ProjectMedia from "@/components/ProjectMedia";
+import { TrackedAnchor } from "@/components/TrackedLink";
 import { projects } from "@/content/projects";
 import { buildPageMetadata } from "@/lib/metadata";
 
@@ -70,15 +71,17 @@ export default function ProductsPage() {
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                   {product.productionUrl && !isPaused ? (
-                    <a
+                    <TrackedAnchor
                       href={product.productionUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="secondary-button"
+                      eventName="live_product_click"
+                      eventProps={{ slug: product.slug, source: "products" }}
                     >
                       Open live
                       <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                    </a>
+                    </TrackedAnchor>
                   ) : null}
                 </div>
               </article>

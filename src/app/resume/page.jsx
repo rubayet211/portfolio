@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Download } from "lucide-react";
+import { TrackedAnchor } from "@/components/TrackedLink";
 import { siteContent } from "@/content/site";
 import { buildPageMetadata } from "@/lib/metadata";
 
@@ -27,14 +28,16 @@ export default function ResumePage() {
               {person.email} · {person.phone} · {person.location}
             </p>
           </div>
-          <a
+          <TrackedAnchor
             href={person.resumePath}
             download={person.resumeDownloadName}
             className="primary-button"
+            eventName="resume_download"
+            eventProps={{ source: "resume_page" }}
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             Download PDF
-          </a>
+          </TrackedAnchor>
         </div>
 
         <section className="mt-8 border-b border-line pb-8">

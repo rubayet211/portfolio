@@ -51,7 +51,10 @@ export default async function ArticlePage({ params }) {
   return (
     <div className="page-shell">
       <div className="container-shell max-w-3xl">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd).replace(/</g, "\\u003c") }}
+        />
 
         <Link href="/writing" className="inline-flex min-h-11 items-center gap-2 text-sm text-muted hover:text-foreground">
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />

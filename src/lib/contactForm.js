@@ -26,6 +26,22 @@ export const BUDGET_RANGES = [
   { value: "undecided", label: "Let's scope together" },
 ];
 
+export const SERVICE_TO_PROJECT_TYPE = {
+  "saas-mvp": "saas-mvp",
+  "saas-mvp-development": "saas-mvp",
+  "ai-workflow": "ai-workflow",
+  "ai-integration-automation": "ai-workflow",
+  "browser-extension": "browser-extension",
+  "browser-extension-development": "browser-extension",
+  "ongoing-engineering": "ongoing-engineering",
+  "ongoing-product-engineering": "ongoing-engineering",
+  other: "other",
+};
+
+export function resolveInitialProjectType(serviceSlug) {
+  return SERVICE_TO_PROJECT_TYPE[serviceSlug] || CONTACT_INITIAL_VALUES.projectType;
+}
+
 export const TIMELINES = [
   { value: "asap", label: "Immediately / This month" },
   { value: "1-2-months", label: "1–2 months" },

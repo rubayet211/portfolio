@@ -5,6 +5,7 @@ import FeaturedProject from "@/components/FeaturedProject";
 import ExperienceList from "@/components/ExperienceList";
 import SectionHeading from "@/components/SectionHeading";
 import ResumeLink from "@/components/ResumeLink";
+import { TrackedAnchor } from "@/components/TrackedLink";
 import { siteContent } from "@/content/site";
 import { getFlagshipProjects } from "@/content/projects";
 import { services } from "@/content/services";
@@ -40,16 +41,18 @@ export default function HomePage() {
             <p className="mt-5 text-sm text-muted">{siteContent.person.availability}</p>
             <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
               {siteContent.socialLinks.map((link) => (
-                <a
+                <TrackedAnchor
                   key={link.href}
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-muted transition hover:text-foreground"
+                  eventName={link.label === "GitHub" ? "github_click" : "social_click"}
+                  eventProps={{ target: link.label, source: "hero" }}
                 >
                   {link.label}
                   <span className="sr-only"> (opens in a new tab)</span>
-                </a>
+                </TrackedAnchor>
               ))}
               <a
                 href={`mailto:${siteContent.person.email}`}
@@ -70,7 +73,7 @@ export default function HomePage() {
                   priority
                   fetchPriority="high"
                   sizes="80px"
-                  className="object-cover"
+                  className="object-cover object-top"
                 />
               </div>
               <div>
@@ -118,12 +121,14 @@ export default function HomePage() {
           </div>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {liveProductsStrip.map((product) => (
-              <a
+              <TrackedAnchor
                 key={product.slug}
                 href={product.productionUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="surface-card group flex flex-col justify-between p-4 transition hover:border-[var(--color-accent)]"
+                eventName="live_product_click"
+                eventProps={{ slug: product.slug, source: "home_strip" }}
               >
                 <div>
                   <p className="text-xs font-medium text-accent">{product.categoryLabel}</p>
@@ -135,7 +140,7 @@ export default function HomePage() {
                   Open live
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
-              </a>
+              </TrackedAnchor>
             ))}
           </div>
         </section>

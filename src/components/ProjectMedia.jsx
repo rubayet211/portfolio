@@ -14,6 +14,7 @@ export default function ProjectMedia({
   const desktopImage = project.media?.desktopImage || project.image || "";
   const imageAlt = project.media?.imageAlt || project.imageAlt || project.name || project.title;
   const videoSrc = allowVideo ? project.media?.video : "";
+  const isSvg = desktopImage.endsWith(".svg");
 
   if (!desktopImage) {
     return (
@@ -48,7 +49,7 @@ export default function ProjectMedia({
           fetchPriority={priority ? "high" : undefined}
           loading={priority ? undefined : "lazy"}
           sizes={sizes}
-          className="object-cover object-top"
+          className={isSvg ? "bg-[#101214] object-contain p-2" : "object-cover object-top"}
         />
       )}
 

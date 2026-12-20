@@ -38,14 +38,14 @@ export default function AboutPage() {
           </div>
 
           <figure className="lg:pt-14">
-            <div className="relative aspect-[4/5] overflow-hidden border border-line">
+            <div className="relative aspect-square overflow-hidden rounded-lg border border-line">
               <Image
                 src="/profile.png"
                 alt={`Portrait of ${siteContent.person.name}`}
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 380px"
-                className="object-cover"
+                className="object-cover object-top"
               />
             </div>
             <figcaption className="mt-3 text-sm text-muted">
