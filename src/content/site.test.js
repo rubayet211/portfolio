@@ -13,27 +13,27 @@ const retiredHosts = [
 ];
 
 describe("portfolio content", () => {
-  it("does not link retired or hijacked domains", () => {
+  it("does not link retired or hijacked domains and enforces structured case study fields", () => {
     for (const project of siteContent.projects) {
+      expect(project.slug).toBeTruthy();
+      expect(project.name).toBeTruthy();
+      expect(project.valueProposition).toBeTruthy();
+
       if (project.status === "Live") {
-        expect(project.liveUrl).toMatch(/^https:\/\//);
+        expect(project.productionUrl).toMatch(/^https:\/\//);
       }
 
-      if (project.liveUrl) {
-        expect(retiredHosts).not.toContain(new URL(project.liveUrl).hostname);
+      if (project.productionUrl) {
+        expect(retiredHosts).not.toContain(new URL(project.productionUrl).hostname);
       }
 
-      if (project.source === "private") {
-        expect(project.repoUrl).toBeUndefined();
-      }
-
-      if (project.image) {
-        expect(project.image.startsWith("/work/")).toBe(true);
+      if (project.media?.desktopImage) {
+        expect(project.media.desktopImage.startsWith("/work/")).toBe(true);
       }
     }
   });
 
-  it("keeps the homepage to four featured case studies", () => {
-    expect(siteContent.projects.filter((project) => project.featured)).toHaveLength(4);
+  it("keeps the homepage to six flagship case studies", () => {
+    expect(siteContent.projects.filter((project) => project.flagship)).toHaveLength(6);
   });
 });

@@ -46,7 +46,20 @@ describe("contact form helpers", () => {
     });
 
     expect(result.isValid).toBe(false);
-    expect(result.errors.from_email).toBe("Please enter a valid email address.");
+    expect(result.errors.from_email).toBe("Enter a valid email address (e.g. you@company.com).");
+  });
+
+  it("normalizes role intent submissions", () => {
+    const result = validateContactForm({
+      intent: "role",
+      from_name: "Hiring Lead",
+      from_email: "lead@startup.io",
+      subject: "Senior Full-Stack Engineer",
+      message: "Remote role overlapping Hong Kong / UTC+6 hours.",
+    });
+
+    expect(result.isValid).toBe(true);
+    expect(result.values.intent).toBe("role");
   });
 
   it("prevents duplicate submits while sending", () => {

@@ -23,7 +23,9 @@ export default function ExperienceList() {
           </ul>
         </article>
       ))}
-      <p className="text-sm leading-6 text-muted">{siteContent.person.education}. 2020–2024.</p>
+      <p className="text-sm leading-6 text-muted">
+        {siteContent.person.education} · CGPA {siteContent.person.cgpa}.
+      </p>
     </div>
   );
 }

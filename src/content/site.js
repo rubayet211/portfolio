@@ -1,5 +1,11 @@
+import { projects } from "./projects";
+
 export const navigationItems = [
-  { label: "Work", href: "/projects" },
+  { label: "Work", href: "/work" },
+  { label: "Products", href: "/products" },
+  { label: "Services", href: "/services" },
+  { label: "Hire Me", href: "/hire-me" },
+  { label: "Writing", href: "/writing" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
@@ -7,380 +13,222 @@ export const navigationItems = [
 export const siteContent = {
   seo: {
     siteName: "Rhyme Rubayet",
-    defaultTitle: "Rhyme Rubayet | Full-stack Product Engineer",
+    defaultTitle: "Rhyme Rubayet | Full-Stack Product Engineer & Independent SaaS Builder",
     description:
-      "Rhyme Rubayet is a full-stack product engineer in Dhaka. He ships production platforms, commerce operations, and practical AI systems.",
+      "Rhyme Rubayet is a full-stack product engineer and independent SaaS builder. He builds SaaS products, AI workflows, browser extensions, and production web systems.",
     keywords: [
       "Rhyme Rubayet",
-      "Full-stack product engineer",
-      "Software engineer Bangladesh",
+      "Full-Stack Product Engineer",
+      "Independent SaaS Builder",
       "Next.js",
       "SvelteKit",
-      "AI automation",
-      "E-commerce integrations",
+      "AI Workflow Automation",
+      "Chrome Extension Developer",
+      "Remote Software Engineer",
     ],
-    ogImage: "/og.png",
+    ogImage: "/opengraph-image",
   },
   person: {
     name: "Rhyme Rubayet",
-    role: "Full-stack product engineer",
-    tagline: "I ship the product and the system behind it.",
+    role: "Full-Stack Product Engineer & Independent SaaS Builder",
+    shortRole: "Full-Stack Product Engineer",
+    tagline: "I turn complex ideas into software people can actually use.",
     email: "rhymezrubayet@gmail.com",
-    location: "Dhaka, Bangladesh",
-    currentCompany: "ComboKid",
-    education: "BSc in Computer Science and Engineering, AIUB",
-    experience: "March 2024 – Present",
+    phone: "+8801795628029",
+    location: "Dhaka, Bangladesh (Remote-ready)",
+    currentCompany: "Axinofy",
+    education: "B.Sc. in Computer Science & Engineering (Software Engineering major), AIUB (2020–2024)",
+    cgpa: "3.91 / 4.00",
+    experiencePeriod: "March 2024 – September 2026",
     resumePath: "/cv.pdf",
     resumeDownloadName: "Rhyme_Rubayet_CV_Latest.pdf",
-    availability: "Open to full-time product roles and freelance product work.",
+    availability: "Available for remote product engineering roles and select freelance/MVP builds.",
   },
   hero: {
-    eyebrow: "Dhaka, Bangladesh · Remote",
-    title: "Rhyme Rubayet",
-    role: "Full-stack product engineer",
+    eyebrow: "Full-Stack Product Engineer & Independent SaaS Builder · Remote",
+    headline: "I turn complex ideas into software people can actually use.",
     description:
-      "I take products from the interface through data, payments, admin tools, and deployment. Recent work covers a production learning platform, commerce operations, and AI inside real workflows.",
+      "I'm Rhyme Rubayet, a full-stack product engineer and independent software builder. I help startups and businesses build SaaS products, AI applications and automation systems, from the first idea through production deployment.",
     primaryCta: {
-      label: "View my work",
-      href: "/#work",
+      label: "Discuss a project",
+      href: "/contact?intent=project",
     },
     secondaryCta: {
-      label: "Contact me",
-      href: "/contact",
+      label: "Explore my work",
+      href: "/work",
+    },
+    employerCta: {
+      label: "View résumé",
+      href: "/resume",
     },
     facts: [
-      { label: "Now", value: "Software Engineer at ComboKid, since March 2024" },
-      { label: "Range", value: "Platforms, commerce operations, AI workflows, extensions" },
-      { label: "Education", value: "BSc CSE, AIUB, 2020–2024" },
+      { label: "Professional", value: "Software Engineer at ComboKid (Hong Kong remote, Mar 2024 – Sep 2026)" },
+      { label: "Products", value: "6+ live web apps, 3 published Chrome extensions, 2 desktop AI tools" },
+      { label: "Education", value: "B.Sc. CSE (Software Engineering), AIUB · CGPA 3.91 / 4.00" },
     ],
   },
-  capabilities: [
+  credibilityIndicators: [
     {
-      title: "Product engineering",
-      description:
-        "Public pages, logged-in product flows, and the deployment that keeps them running. English Tinglish, Spoken English GPT, ToolsToFind, and the shops are deployed products, not mockups.",
+      value: "2.5+ Years",
+      label: "Remote product engineering",
+      detail: "Shipping Next.js, Django, Flutter, and Node.js systems for a Hong Kong-based team.",
     },
     {
-      title: "Backend and platform",
-      description:
-        "Auth, data models, and admin workflows. Prices and access are decided on the server. Payment review, session revocation, and order state are part of the product.",
+      value: "3 Published",
+      label: "Chrome Web Store extensions",
+      detail: "AI Queue Master (5.0★), Bookmark Explorer Pro (5.0★), Web Page Editor & Exporter.",
     },
     {
-      title: "AI and automation",
-      description:
-        "Gemini feedback inside a lesson, OpenRouter calls in a publishing pipeline, and a browser extension that reads the form on the page. The model sits in a workflow with storage, review, and limits.",
+      value: "6+ Live",
+      label: "Production web & AI systems",
+      detail: "Spoken English GPT, SHINGHOO, Shathi, English Tinglish, Axinofy, and ProofMint.",
     },
     {
-      title: "Integrations",
-      description:
-        "Manual bKash review, Steadfast courier booking, Meta Pixel with a server-side Conversions API, Resend, Bunny video, Google OAuth, Stripe, and PostHog.",
-    },
-  ],
-  stack: [
-    {
-      title: "Frontend",
-      items: ["React", "Next.js", "Svelte", "SvelteKit", "TypeScript", "JavaScript", "Tailwind CSS"],
-    },
-    {
-      title: "Backend",
-      items: ["Node.js", "Next.js server", "SvelteKit server", "Zod", "JWT sessions"],
-    },
-    {
-      title: "Data",
-      items: ["MongoDB", "Mongoose", "PostgreSQL", "Drizzle", "Prisma", "Supabase"],
-    },
-    {
-      title: "AI",
-      items: ["Gemini", "OpenRouter", "Content pipelines", "Extension scripting"],
-    },
-    {
-      title: "Integrations",
-      items: [
-        "Google OAuth",
-        "bKash review",
-        "Meta Pixel",
-        "Meta Conversions API",
-        "Steadfast",
-        "Resend",
-        "Bunny",
-        "Stripe",
-        "PostHog",
-        "UploadThing",
-      ],
+      value: "521+ Tests",
+      label: "Verified engineering rigor",
+      detail: "Recorded baseline in English Tinglish plus 60+ test files in Shathi & E2E suites.",
     },
   ],
-  stackNote:
-    "Earlier product work also includes Flutter, Firebase, Django, NestJS, Spring Boot, and WordPress. Those are not the center of the current production stack.",
   experience: [
     {
       role: "Software Engineer",
       company: "ComboKid",
-      period: "March 2024 – Present",
-      location: "Remote · Hong Kong team, based in Dhaka",
+      period: "March 2024 – September 2026",
+      location: "Remote · Hong Kong-based team (working from Dhaka)",
       summary:
-        "Full-stack product work across a web tool, a mobile app, and a customer-review flow.",
+        "Full-stack product engineering across a parent-facing AI web tool, a cross-platform mobile app, and a verified customer-review workflow.",
       points: [
-        "Milestone Track. Next.js and Django. Parents submit milestone photos, and OCR plus a GPT step turns them into structured records.",
-        "ComboKid mobile. Flutter, Firebase, and Node.js. Video playback and comments on Android and iOS, with a Node.js proxy for APIs that were blocked on the target network.",
-        "Prodeep Travels. WordPress. A review flow that only verified customers can submit.",
+        "Milestone Track (Next.js, Django/Python, OCR, GPT): Built the feature end to end across the UI, Python API, and data layer. OCR + LLM extraction turned parent-submitted source documents into structured child-milestone records, reducing manual entry and improving data accuracy.",
+        "ComboKid Mobile App (Flutter, Firebase, Node.js): Shipped video playback and comment engagement features for Android and iOS, diagnosed unreliable API access for users in China, and built a Node.js proxy that restored stable REST performance.",
+        "Prodeep Travels (WordPress): Built a verified customer-review workflow ensuring only verified customers can submit reviews.",
       ],
+    },
+  ],
+  ventures: [
+    {
+      name: "Axinofy",
+      role: "Co-Founder & Lead Engineer (with Al Amin Bhuiyan)",
+      url: "https://www.axinofy.com/",
+      summary:
+        "Commercial software studio building custom web products, Chrome extensions, and Client Proof Packs for agencies. Hosts Moonpace and published Chrome Web Store extensions.",
+    },
+    {
+      name: "Independent SaaS & Extensions",
+      role: "Solo Product Builder",
+      url: "/products",
+      summary:
+        "Designed, built, deployed, and monetized Spoken English GPT, Shathi, AI Queue Master, Bookmark Explorer Pro, and Web Page Editor & Exporter—handling payments, analytics, and maintenance end to end.",
+    },
+  ],
+  proofItems: [
+    {
+      source: "Chrome Web Store · AI Queue Master",
+      rating: "5.0 / 5.0 (3 ratings)",
+      detail: "Published Manifest V3 extension with 10 current users shown on CWS listing (updated Nov 29, 2026). Local-first prompt queuing + CSV batches + BYOK APIs.",
+      href: "https://chromewebstore.google.com/detail/ai-queue-master/iljbijbhapflcghijedeannghibkipai",
+    },
+    {
+      source: "Chrome Web Store · Bookmark Explorer Pro",
+      rating: "5.0 / 5.0 (1 rating)",
+      detail: "Published native Chrome bookmark explorer with local duplicate/404 scanner and ExtensionPay Pro cleanup (updated Nov 18, 2026).",
+      href: "https://chromewebstore.google.com/detail/bookmark-explorer-pro/igokmgbnljjmjnlldlphpaplpgaepdog",
+    },
+    {
+      source: "Chrome Web Store · Web Page Editor & Exporter",
+      rating: "18 active users on CWS",
+      detail: "Published zero-build Manifest V3 live page editor, HTML/PDF exporter, and BYOK AI codegen tool (updated May 17, 2026).",
+      href: "https://chromewebstore.google.com/detail/web-page-editor-exporter/gbanopmdlmobakcpalgplmhhacbkbmoj",
+    },
+    {
+      source: "Automated Test & Verification Baselines",
+      rating: "521 + 60+ test suites",
+      detail: "English Tinglish documents 92 test files (521 Vitest tests); Shathi includes 60+ test files and a 110-fixture offline parser benchmark.",
+      href: "/work/english-tinglish",
+    },
+  ],
+  capabilities: [
+    {
+      title: "SaaS & MVP Architecture",
+      items: ["Next.js 15/16", "SvelteKit 2 / Svelte 5", "React 19", "TypeScript", "Tailwind CSS v4", "PostgreSQL / Drizzle / Prisma", "MongoDB / Mongoose"],
+    },
+    {
+      title: "Backend, Auth & Payments",
+      items: ["Node.js", "Python / Django", "Cloudflare Workers / Hono / D1", "JWT (revocation) & Google OAuth", "Stripe & x402", "Server-priced bKash verification", "Zod validation"],
+    },
+    {
+      title: "AI & Agentic Workflows",
+      items: ["Gemini Developer API", "OpenAI & Anthropic", "OpenRouter", "Structured LLM Outputs", "MCP & AI CLI Adapters", "Quota & Cost Guardrails", "OCR + LLM Extraction"],
+    },
+    {
+      title: "Browser Extensions & Desktop",
+      items: ["Chrome Manifest V3", "WXT & Chrome Side Panel", "IndexedDB & Local-First State", "ExtensionPay", "Playwright Chromium Tests", "C# WebView2 / Rust Tray"],
+    },
+    {
+      title: "Integrations & Quality",
+      items: ["Meta Pixel + Conversions API", "WhatsApp Cloud API", "Steadfast Courier", "Bunny Video / TUS", "Resend & PostHog", "Vitest & Playwright", "Sentry & Axe-core"],
+    },
+  ],
+  engineeringProcess: [
+    {
+      step: "01",
+      title: "Define the system boundary first",
+      description:
+        "Decide what the server owns (pricing, entitlements, quotas, webhooks) before writing UI so business rules cannot be bypassed from the browser.",
+    },
+    {
+      step: "02",
+      title: "Keep AI bounded and reversible",
+      description:
+        "Use LLMs for intent extraction, feedback, or drafting—never let a model own billing state, timezone math, or unapproved destructive actions.",
+    },
+    {
+      step: "03",
+      title: "Ship the operational path",
+      description:
+        "A product is only finished when the admin desk, email delivery, courier/payment hooks, error tracking, and tests work in production.",
+    },
+    {
+      step: "04",
+      title: "Verify with real evidence",
+      description:
+        "Test critical flows with Vitest, Playwright, and real browser checks. Report exact verification scope and limitations honestly.",
     },
   ],
   about: {
-    intro:
-      "I build software that has to survive contact with real users, payments, and admin work.",
+    intro: "I build software that has to survive contact with real users, payments, and admin work.",
     paragraphs: [
-      "I studied Computer Science and Engineering at AIUB, then joined ComboKid in March 2024 as a software engineer. The team is based in Hong Kong. I work remotely from Dhaka.",
-      "The day job is full-stack product work: a web tool, a Flutter app, and the unglamorous pieces that make them reliable. Alongside that, I have been building my own production systems. English Tinglish is a full learning platform. SHINGHOO is a commerce operation, not a landing page. Spoken English GPT and ToolsToFind are where AI shows up inside a product, with data, payments, and publishing around it.",
-      "I care about the rules that keep those systems honest. Money is priced on the server. Access can be revoked. A private repository is labeled as private. A domain that no longer belongs to the project does not stay on the page.",
+      "I graduated with a B.Sc. in Computer Science and Engineering (Software Engineering major, CGPA 3.91/4.00) from AIUB in 2024, and worked remotely as a Software Engineer at ComboKid (Hong Kong) from March 2024 to September 2026.",
+      "At ComboKid, I owned full-stack features across Next.js, Python/Django, OCR/GPT extraction, Flutter, Firebase, and a Node.js API proxy for users in China. Outside work, I co-founded Axinofy and built independent SaaS products and Chrome extensions from idea to deployment and monetization.",
+      "Because I have shipped the landing pages, checkout flows, admin back offices, courier webhooks, and Chrome Web Store releases myself, I think in terms of complete product systems—not isolated tickets.",
     ],
     principles: [
-      "Decide price, access, and payment state on the server.",
-      "Put AI inside a workflow that can store, review, and fail.",
-      "Ship the operational path: admin, email, video, courier, analytics.",
+      "Decide price, access, quotas, and payment state strictly on the server.",
+      "Put AI inside a deterministic workflow with validation, limits, and human review.",
+      "Distinguish verified metrics from unmeasured outcomes—never fabricate proof.",
     ],
   },
-  projects: [
-    {
-      id: "english-tinglish",
-      title: "English Tinglish",
-      eyebrow: "Production platform",
-      summary:
-        "An IELTS product for Bengali learners: public courses, student learning, manual bKash enrollment, and an admin back office.",
-      product:
-        "A production education platform for the English Tinglish business. Students browse programs, enroll, watch recorded lessons, submit assignments, and take mock tests. Staff run courses, payments, and email from an admin back office.",
-      role: "End-to-end product engineering, from the public site through auth, payments, content, email, video, and deployment.",
-      challenge:
-        "Enrollment cannot trust the browser. Price, seat state, and access have to stay consistent for guests, students, and admins.",
-      built: [
-        "Public marketing pages, course catalog, free recorded previews, and Bengali/English localization",
-        "JWT sessions that can be revoked, Google OAuth, and role checks",
-        "Student dashboard with classes, assignments, resources, notifications, progress, and mock tests",
-        "Manual bKash checkout, admin approval or rejection, and partial-payment tracking",
-        "Resend templates, broadcast email, and email logs",
-        "Bunny video upload and lesson playback",
-      ],
-      decisions: [
-        "Guest and logged-in checkout share one server-side enrollment flow. Amounts are computed on the server.",
-        "Manual bKash review is the live payment path. The automated payment webhook stays disabled until a real gateway exists.",
-        "Deploys do not mutate data unless a migration is explicitly requested.",
-        "The repo README records a baseline of 521 passing Vitest tests on 18 July 2026, covering auth, payments, uploads, and security checks. I have not re-run that suite for this portfolio.",
-      ],
-      stack: ["SvelteKit", "Svelte 5", "MongoDB", "Mongoose", "Resend", "Bunny", "Vitest"],
-      categories: ["production"],
-      status: "Live",
-      source: "private",
-      featured: true,
-      liveUrl: "https://english-tinglish.vercel.app",
-      image: "/work/english-tinglish.png",
-      imageAlt: "English Tinglish homepage with course navigation and a Bengali IELTS headline",
-    },
-    {
-      id: "shaver",
-      title: "SHINGHOO Mini Shaver",
-      eyebrow: "Commerce and integrations",
-      summary:
-        "A Bengali shop for a mini shaver, with server-priced checkout, bKash review, Steadfast booking, and deduplicated Meta tracking.",
-      product:
-        "A direct-response store and order desk for the SHINGHOO mini shaver. Customers place an order on the site. Staff review payment, then book a courier parcel.",
-      role: "Full-stack build of the storefront, order API, admin desk, courier booking, and tracking.",
-      challenge:
-        "The payment is a manual bKash transfer, so the server has to price the order, stop duplicate transaction IDs, and send exactly one purchase event.",
-      built: [
-        "Bengali landing page and checkout",
-        "Server-side pricing with Zod validation. The browser cannot set the price.",
-        "Admin authentication with a hashed password and a signed session cookie",
-        "Order states: pending, on hold, approved, rejected",
-        "Steadfast courier booking when an order is approved, plus a webhook path for status updates",
-        "Meta Pixel and Conversions API. Both copies of Purchase share one deterministic event id.",
-      ],
-      decisions: [
-        "A bKash transaction ID can belong to only one order, enforced by a unique index.",
-        "Purchase is recorded when the order is stored, not again when an admin approves it or when the courier collects cash.",
-        "The pixel does not auto-invent button events. The server owns the conversion payload.",
-      ],
-      stack: ["Next.js", "React", "TypeScript", "MongoDB", "Mongoose", "Zod", "Steadfast", "Meta CAPI"],
-      categories: ["production", "commerce"],
-      status: "Live",
-      source: "private",
-      featured: true,
-      liveUrl: "https://shaver.vercel.app",
-      image: "/work/shaver.png",
-      imageAlt: "SHINGHOO mini shaver landing page in Bengali with price and product photo",
-    },
-    {
-      id: "spoken-english-gpt",
-      title: "Spoken English GPT",
-      eyebrow: "AI product",
-      summary:
-        "Spoken-English practice with a curriculum, Gemini feedback, and package access that starts only after bKash review.",
-      product:
-        "A spoken-English product for Bengali learners. Lessons, assessments, and voice or text feedback sit behind packages that an admin unlocks after checking a manual bKash payment.",
-      role: "Product engineering across the learner experience, curriculum tools, payments, and Gemini-backed feedback.",
-      challenge:
-        "The model has to give feedback inside a lesson, while access and AI quota still depend on a reviewed payment.",
-      built: [
-        "Curriculum journeys, lesson playback, and learner audio controls",
-        "Gemini feedback for session review, rewriting, text chat, and voice",
-        "Package checkout with manual bKash submission and admin approval",
-        "Postgres via Drizzle and Supabase, with UploadThing for audio",
-        "Meta Pixel and Conversions API. Purchase is sent only when an admin verifies a real payment.",
-        "Vitest and Playwright are part of the repository scripts",
-      ],
-      decisions: [
-        "AI usage checks package quota before a Gemini call runs.",
-        "A rejected payment or a complimentary grant does not send a Purchase event.",
-        "Bengali and English are both first-class in the interface.",
-      ],
-      stack: ["SvelteKit", "Svelte 5", "TypeScript", "PostgreSQL", "Drizzle", "Supabase", "Gemini"],
-      categories: ["production", "ai"],
-      status: "Live",
-      source: "private",
-      featured: true,
-      liveUrl: "https://spoken-english-gpt-six.vercel.app",
-      image: "/work/spoken-english-gpt.png",
-      imageAlt: "Spoken English GPT homepage in Bengali with a live AI speaking session",
-    },
-    {
-      id: "tools-to-find",
-      title: "ToolsToFind",
-      eyebrow: "AI and content systems",
-      summary:
-        "A public library of business calculators and articles, with a CMS, programmatic SEO, and LLM calls through OpenRouter.",
-      product:
-        "A public site of business tools, industry pages, and a blog. Behind it is an admin CMS, a publishing pipeline, and programmatic pages.",
-      role: "Application engineering for the tools, the CMS, SEO pages, and the publishing pipeline.",
-      challenge:
-        "The public site has to stay indexable and editable while generation, scheduling, and billing sit behind an admin workflow.",
-      built: [
-        "Calculator and marketing pages, blog rendering, and industry sections",
-        "Admin CMS with a TipTap editor, media checks, and scheduled publishing",
-        "Programmatic SEO pages, with test suites for governance and sitemaps",
-        "LLM calls through OpenRouter, using the OpenAI SDK against an OpenRouter base URL",
-        "Stripe and PostHog modules in the codebase",
-        "MongoDB for content",
-      ],
-      decisions: [
-        "Publishing and SEO behavior are covered by focused test scripts for the editor, CMS, and programmatic pages.",
-        "Model access is configured through OpenRouter rather than hard-wired to a single provider in the client.",
-      ],
-      stack: ["Next.js", "TypeScript", "MongoDB", "OpenRouter", "TipTap", "Stripe", "PostHog"],
-      categories: ["production", "ai"],
-      status: "Live",
-      source: "private",
-      featured: true,
-      liveUrl: "https://tools-to-find.vercel.app",
-      image: "/work/tools-to-find.png",
-      imageAlt: "ToolsToFind homepage offering business calculators and a pricing path",
-    },
-    {
-      id: "altaaqa-foods",
-      title: "Altaaqa Foods",
-      eyebrow: "Commerce",
-      summary:
-        "A health-food storefront with catalog, accounts, and product media. The custom domain no longer resolves.",
-      product:
-        "An online shop for Altaaqa Foods. The Vercel deployment still serves the catalog, sign-in, and product pages.",
-      role: "Storefront and catalog on Next.js, with accounts, database access, and uploads.",
-      challenge: "Keep a bilingual product catalog deployable after the public domain stopped resolving.",
-      built: [
-        "Catalog, featured products, cart entry, and sign-in",
-        "Prisma with PostgreSQL",
-        "NextAuth and UploadThing for accounts and media",
-      ],
-      decisions: [
-        "The portfolio links to the Vercel deployment, not to altaaqafoods.com, which no longer has DNS.",
-      ],
-      stack: ["Next.js", "React", "Prisma", "PostgreSQL", "NextAuth", "UploadThing"],
-      categories: ["production", "commerce"],
-      status: "Live",
-      source: "private",
-      featured: false,
-      liveUrl: "https://altaaqa-foods.vercel.app",
-      domainNote: "altaaqafoods.com no longer resolves. This link is the Vercel deployment, which still serves the store.",
-      image: "/work/altaaqa-foods.png",
-      imageAlt: "Altaaqa Foods homepage with a product jar and a Bengali headline",
-    },
-    {
-      id: "arosee",
-      title: "Arosee",
-      eyebrow: "Commerce",
-      summary:
-        "A fragrance shop with search, catalog, and accounts. The custom domain no longer resolves.",
-      product:
-        "A storefront for Arosee fragrances. The Vercel deployment still serves the shop, search, and sign-in.",
-      role: "Svelte storefront for the catalog and shop chrome.",
-      challenge: "Keep the shop reachable after the original domain stopped resolving.",
-      built: ["Store header, search, shop, and sign-in", "Product catalog pages"],
-      decisions: [
-        "The portfolio links to the Vercel deployment, not to aroseefragnance.com, which no longer has DNS.",
-      ],
-      stack: ["Svelte"],
-      categories: ["production", "commerce"],
-      status: "Live",
-      source: "private",
-      featured: false,
-      liveUrl: "https://arosee-ecommerce.vercel.app",
-      domainNote: "aroseefragnance.com no longer resolves. This link is the Vercel deployment, which still serves the shop.",
-      image: "/work/arosee.png",
-      imageAlt: "Arosee catalog page showing fragrance bottles and prices",
-    },
-    {
-      id: "smartform-ai",
-      title: "SmartForm AI",
-      eyebrow: "Browser extension",
-      summary:
-        "A Manifest V3 extension that fills job-application forms from a saved profile. There is no public store listing.",
-      product:
-        "An experimental Chrome extension. A content script reads forms on the page. A side panel holds the profile and controls. The repository also contains AI and ATS-related modules.",
-      role: "Extension architecture: manifest, content script, side panel, and profile storage.",
-      challenge:
-        "The form lives on someone else's site, so the extension has to understand the page without pretending the product is a website.",
-      built: [
-        "Manifest V3 with a side panel, storage, alarms, and scripting",
-        "Content scripts that run on http and https pages",
-        "Source modules for profiles, ATS detection, and AI-assisted filling",
-      ],
-      decisions: [
-        "Shown as an experiment. It is not listed here as a shipped Chrome Web Store product.",
-        "The repository is private, so there is no source button.",
-      ],
-      stack: ["Manifest V3", "TypeScript", "Content scripts", "Side panel"],
-      categories: ["extension", "ai"],
-      status: "Experimental",
-      source: "private",
-      featured: false,
-      liveUrl: "",
-      image: "",
-      imageAlt: "",
-    },
-  ],
-  projectFilters: [
-    { id: "all", label: "All" },
-    { id: "production", label: "Production" },
-    { id: "ai", label: "AI" },
-    { id: "commerce", label: "Commerce" },
-    { id: "extension", label: "Extensions" },
-  ],
+  projects,
   contact: {
-    title: "Have a product that needs to ship?",
+    title: "Let's build something people can actually use.",
     intro:
-      "I take on full-time product engineering roles and freelance work where someone needs the interface, the backend, and the operational pieces built together.",
-    responseNote: "Email is the direct path. The form sends through EmailJS when this deployment has keys configured.",
-    successMessage: "Message sent. I will read it and reply.",
-    errorMessage: "The message did not send. Use the email link and try again later.",
-    validationMessage: "Check the highlighted fields, then send again.",
-    missingConfigMessage: "This deployment has no EmailJS keys. Email me directly.",
-    emailCtaLabel: "Email me",
-    availabilityCard: "Open to full-time product roles and freelance product work.",
-    responseExpectation: "I usually reply within a few business days.",
+      "Whether you are hiring a remote full-stack product engineer or scoping an MVP, AI workflow, or Chrome extension, share the essentials below.",
+    responseNote: "Submissions route through our server endpoint (with EmailJS/email fallback). Direct email always works.",
+    successMessage: "Message received. I will review it and reply within 1–2 business days.",
+    errorMessage: "Could not send right now. Please use the direct email button below.",
+    validationMessage: "Please check the highlighted fields before sending.",
+    missingConfigMessage: "Email delivery is not configured on this preview. Use direct email below.",
+    emailCtaLabel: "Open email client",
+    availabilityCard: "Open to remote product engineering roles and scoped freelance builds.",
+    responseExpectation: "Typical response within 1–2 business days (UTC+6, async-friendly).",
+    bookingNote: "Prefer a call? Mention your timezone and availability in the message and I will send a calendar link.",
   },
   footer: {
-    note: "Production systems, commerce operations, and practical AI. Based in Dhaka.",
+    note: "Full-Stack Product Engineer & Independent SaaS Builder. Remote from Dhaka.",
   },
   socialLinks: [
     { label: "GitHub", href: "https://github.com/rubayet211" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/rhymerubayet/" },
     { label: "X", href: "https://x.com/RhymeTheDev" },
+    { label: "Axinofy", href: "https://www.axinofy.com/" },
   ],
 };

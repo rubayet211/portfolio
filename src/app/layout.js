@@ -41,6 +41,7 @@ const personJsonLd = {
   worksFor: {
     "@type": "Organization",
     name: siteContent.person.currentCompany,
+    url: "https://www.axinofy.com/",
   },
   sameAs: siteContent.socialLinks.map((link) => link.href),
   knowsAbout: [
@@ -107,7 +108,10 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable}`}>
       <body className="min-h-screen bg-background text-foreground antialiased">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
+        />
         <ClientLayout>{children}</ClientLayout>
       </body>
     </html>

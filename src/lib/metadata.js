@@ -20,10 +20,12 @@ export function getSiteUrl() {
   }
 }
 
-export function buildPageMetadata({ title, description, path = "/" }) {
+export function buildPageMetadata({ title, description, path = "/", image }) {
   const siteUrl = getSiteUrl();
   const pageUrl = new URL(path, siteUrl).toString();
-  const imageUrl = new URL(siteContent.seo.ogImage, siteUrl).toString();
+  const resolvedImagePath =
+    image && !image.endsWith(".svg") ? image : siteContent.seo.ogImage;
+  const imageUrl = new URL(resolvedImagePath, siteUrl).toString();
 
   return {
     title,
@@ -42,7 +44,7 @@ export function buildPageMetadata({ title, description, path = "/" }) {
           url: imageUrl,
           width: 1200,
           height: 630,
-          alt: "Rhyme Rubayet, full-stack product engineer",
+          alt: `${title} — ${siteContent.person.name}`,
         },
       ],
     },

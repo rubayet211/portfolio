@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" role="img" aria-labelledby="agent-clipper-title">
+  <title id="agent-clipper-title">Agent Clipper Architecture Diagram</title>
+  <rect width="1200" height="680" fill="#101214"/>
+  <rect x="32" y="32" width="1136" height="616" rx="16" fill="#181b20" stroke="#2d323b"/>
+  <text x="64" y="84" fill="#d7a441" font-family="monospace" font-size="16" letter-spacing="2">AGENT CLIPPER · ARCHITECTURE (BUILT ON AUTOCLIP MIT)</text>
+  <text x="64" y="118" fill="#eceae3" font-family="sans-serif" font-size="26" font-weight="600">AI CLI / MCP Control Plane + Non-Destructive Timeline + Render QA</text>
+
+  <rect x="64" y="164" width="320" height="170" rx="10" fill="#101214" stroke="#3b4250"/>
+  <text x="88" y="202" fill="#d7a441" font-family="monospace" font-size="14">1. AI PROVIDERS &amp; MCP</text>
+  <text x="88" y="234" fill="#eceae3" font-family="sans-serif" font-size="18" font-weight="600">Claude Code · Codex · Ollama</text>
+  <text x="88" y="264" fill="#a7aaa4" font-family="sans-serif" font-size="15">• Uses vendor CLI auth (no token theft)</text>
+  <text x="88" y="290" fill="#a7aaa4" font-family="sans-serif" font-size="15">• Stdio MCP server (autoclip mcp)</text>
+  <text x="88" y="316" fill="#a7aaa4" font-family="sans-serif" font-size="15">• &lt;untrusted&gt; transcript isolation</text>
+
+  <rect x="440" y="164" width="320" height="170" rx="10" fill="#101214" stroke="#d7a441"/>
+  <text x="464" y="202" fill="#d7a441" font-family="monospace" font-size="14">2. TYPED TOOL &amp; TIMELINE LAYER</text>
+  <text x="464" y="234" fill="#eceae3" font-family="sans-serif" font-size="18" font-weight="600">20+ Typed Tools · 18 Timeline Ops</text>
+  <text x="464" y="264" fill="#a7aaa4" font-family="sans-serif" font-size="15">• Shared agent + human undo/redo</text>
+  <text x="464" y="290" fill="#a7aaa4" font-family="sans-serif" font-size="15">• Pause/filler removal, zooms, captions</text>
+  <text x="464" y="316" fill="#a7aaa4" font-family="sans-serif" font-size="15">• Human approval gate on destructive ops</text>
+
+  <rect x="816" y="164" width="320" height="170" rx="10" fill="#101214" stroke="#3b4250"/>
+  <text x="840" y="202" fill="#d7a441" font-family="monospace" font-size="14">3. MEDIA &amp; RENDER QA</text>
+  <text x="840" y="234" fill="#eceae3" font-family="sans-serif" font-size="18" font-weight="600">FFmpeg · 540p Proxies · QA Gate</text>
+  <text x="840" y="264" fill="#a7aaa4" font-family="sans-serif" font-size="15">• Reference import (zero multi-GB copy)</text>
+  <text x="840" y="290" fill="#a7aaa4" font-family="sans-serif" font-size="15">• Per-segment seeked renders</text>
+  <text x="840" y="316" fill="#a7aaa4" font-family="sans-serif" font-size="15">• Checks dimensions, audio, frozen frames</text>
+
+  <line x1="384" y1="249" x2="440" y2="249" stroke="#d7a441" stroke-width="2"/>
+  <line x1="760" y1="249" x2="816" y2="249" stroke="#d7a441" stroke-width="2"/>
+
+  <rect x="64" y="384" width="520" height="216" rx="10" fill="#101214" stroke="#3b4250"/>
+  <text x="88" y="422" fill="#d7a441" font-family="monospace" font-size="14">UPSTREAM PIPELINE (AUTOCLIP MIT)</text>
+  <text x="88" y="454" fill="#eceae3" font-family="sans-serif" font-size="18" font-weight="600">Ingest → Whisper Transcription → Highlight Detection</text>
+  <text x="88" y="486" fill="#a7aaa4" font-family="sans-serif" font-size="15">• Speaker-aware 9:16 vertical reframing</text>
+  <text x="88" y="514" fill="#a7aaa4" font-family="sans-serif" font-size="15">• Animated caption styles &amp; multi-aspect export</text>
+  <text x="88" y="542" fill="#a7aaa4" font-family="sans-serif" font-size="15">• Verification note: tested on synthetic &amp; spoken test audio</text>
+  <text x="88" y="570" fill="#a7aaa4" font-family="sans-serif" font-size="15">  (not yet validated on multi-hour / multi-speaker footage)</text>
+
+  <rect x="616" y="384" width="520" height="216" rx="10" fill="#101214" stroke="#3b4250"/>
+  <text x="640" y="422" fill="#d7a441" font-family="monospace" font-size="14">DESKTOP SHELL &amp; YOUTUBE PUBLISHING</text>
+  <text x="640" y="454" fill="#eceae3" font-family="sans-serif" font-size="18" font-weight="600">Studio UI · AutoClip.exe · Keyring OAuth</text>
+  <text x="640" y="486" fill="#a7aaa4" font-family="sans-serif" font-size="15">• Command composer, transcript search, timeline bar</text>
+  <text x="640" y="514" fill="#a7aaa4" font-family="sans-serif" font-size="15">• Opt-in YouTube upload with OS keyring token storage</text>
+  <text x="640" y="542" fill="#a7aaa4" font-family="sans-serif" font-size="15">• Agents can draft titles/tags; only humans approve upload</text>
+  <text x="640" y="570" fill="#a7aaa4" font-family="sans-serif" font-size="15">• Resumable uploads with duplicate-retry safety</text>
+</svg>
