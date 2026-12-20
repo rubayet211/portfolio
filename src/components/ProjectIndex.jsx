@@ -1,17 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import ProjectActions from "@/components/ProjectActions";
 import ProjectMedia from "@/components/ProjectMedia";
-
-function CaseBlock({ label, children }) {
-  return (
-    <div>
-      <dt className="eyebrow">{label}</dt>
-      <dd className="mt-2 text-sm leading-6 text-muted">{children}</dd>
-    </div>
-  );
-}
+import { trackEvent } from "@/lib/analytics";
 
 export default function ProjectIndex({ projects, filters }) {
   const [activeFilter, setActiveFilter] = useState(filters[0]?.id ?? "all");
@@ -20,8 +13,7 @@ export default function ProjectIndex({ projects, filters }) {
     if (activeFilter === "all") {
       return projects;
     }
-
-    return projects.filter((project) => project.categories.includes(activeFilter));
+    return projects.filter((project) => project.category === activeFilter);
   }, [activeFilter, projects]);
 
   return (
@@ -29,13 +21,15 @@ export default function ProjectIndex({ projects, filters }) {
       <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter projects">
         {filters.map((filter) => {
           const isActive = filter.id === activeFilter;
-
           return (
             <button
               key={filter.id}
               type="button"
               aria-pressed={isActive}
-              onClick={() => setActiveFilter(filter.id)}
+              onClick={() => {
+                setActiveFilter(filter.id);
+                trackEvent("work_filter_select", { filter: filter.id });
+              }}
               className={isActive ? "primary-button" : "secondary-button"}
             >
               {filter.label}
@@ -46,60 +40,52 @@ export default function ProjectIndex({ projects, filters }) {
 
       <div className="mt-4" aria-live="polite">
         <p className="text-sm text-muted">
-          {visibleProjects.length} {visibleProjects.length === 1 ? "project" : "projects"}
+          Showing {visibleProjects.length} {visibleProjects.length === 1 ? "project" : "projects"}
         </p>
       </div>
 
       {visibleProjects.length === 0 ? (
         <p role="status" className="mt-10 border-t border-line py-10 text-muted">
-          Nothing in this group.
+          No projects in this category.
         </p>
       ) : (
-        <div className="mt-6 grid gap-16">
+        <div className="mt-8 grid gap-12">
           {visibleProjects.map((project) => (
-            <article key={project.id} className="grid gap-8 border-t border-line pt-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-              <ProjectMedia project={project} sizes="(max-width: 1024px) 100vw, 40vw" />
+            <article
+              key={project.slug}
+              className="grid gap-8 border-t border-line pt-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start"
+            >
+              <ProjectMedia project={project} sizes="(max-width: 1024px) 100vw, 42vw" allowVideo />
               <div>
-                <p className="eyebrow">{project.eyebrow}</p>
-                <h2 className="mt-3 text-3xl font-semibold tracking-tight text-foreground">{project.title}</h2>
-                <p className="mt-4 text-base leading-7 text-foreground">{project.summary}</p>
-                <dl className="mt-6 grid gap-5">
-                  <CaseBlock label="Product">{project.product}</CaseBlock>
-                  <CaseBlock label="My role">{project.role}</CaseBlock>
-                  <CaseBlock label="Engineering challenge">{project.challenge}</CaseBlock>
-                  <div>
-                    <dt className="eyebrow">What I built</dt>
-                    <dd>
-                      <ul className="mt-2 grid gap-2">
-                        {project.built.map((item) => (
-                          <li key={item} className="text-sm leading-6 text-muted">
-                            {item}
-                          </li>
-                        ))}
-                      </ul>
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="eyebrow">Decisions</dt>
-                    <dd>
-                      <ul className="mt-2 grid gap-2">
-                        {project.decisions.map((item) => (
-                          <li key={item} className="text-sm leading-6 text-muted">
-                            {item}
-                          </li>
-                        ))}
-                      </ul>
-                    </dd>
-                  </div>
-                </dl>
+                <div className="flex flex-wrap items-center gap-3">
+                  <p className="eyebrow">{project.categoryLabel}</p>
+                  <span className="tag-chip">{project.ownershipType}</span>
+                  <span className="tag-chip">{project.status}</span>
+                </div>
+                <h2 className="mt-3 text-3xl font-semibold tracking-tight text-foreground">
+                  <Link href={`/work/${project.slug}`} className="hover:text-accent">
+                    {project.name}
+                  </Link>
+                </h2>
+                <p className="mt-3 text-base leading-7 text-foreground">{project.valueProposition}</p>
+                <p className="mt-3 text-sm leading-6 text-muted">
+                  <strong className="font-semibold text-foreground">Role:</strong> {project.role}
+                </p>
+                <ul className="mt-4 grid gap-2">
+                  {project.features.slice(0, 3).map((item) => (
+                    <li key={item} className="border-l border-accent pl-3 text-sm leading-6 text-muted">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
                 <div className="mt-5 flex flex-wrap gap-2">
-                  {project.stack.map((item) => (
+                  {project.technologies.slice(0, 6).map((item) => (
                     <span key={item} className="tag-chip">
                       {item}
                     </span>
                   ))}
                 </div>
-                <ProjectActions project={project} emphasizeVisit />
+                <ProjectActions project={project} />
               </div>
             </article>
           ))}

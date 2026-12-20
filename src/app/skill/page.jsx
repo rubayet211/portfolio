@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
-export default function SkillPage() {
-  redirect("/#capabilities");
+export default function SkillRedirectPage() {
+  redirect("/hire-me");
 }

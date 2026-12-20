@@ -54,6 +54,7 @@ a {
 
 button,
 input,
+select,
 textarea {
   font: inherit;
 }
@@ -66,9 +67,29 @@ h4 {
   letter-spacing: -0.03em;
 }
 
-:where(a, button, input, textarea, summary):focus-visible {
+:where(a, button, input, select, textarea, summary):focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+:is(input, textarea, select):user-invalid {
+  border-color: var(--color-danger);
+}
+
+:is(input, textarea):user-valid {
+  border-color: rgba(183, 215, 197, 0.45);
 }
 
 .mono {
