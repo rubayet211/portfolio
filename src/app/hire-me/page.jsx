@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import ExperienceList from "@/components/ExperienceList";
 import ResumeLink from "@/components/ResumeLink";
 import { siteContent } from "@/content/site";
-import { buildPageMetadata } from "@/lib/metadata";
+import { buildPageMetadata, getSiteUrl } from "@/lib/metadata";
 
 export const metadata = buildPageMetadata({
   title: "Hire Me — Engineering Profile",
@@ -13,9 +13,24 @@ export const metadata = buildPageMetadata({
 });
 
 export default function HireMePage() {
+  const siteUrl = getSiteUrl();
+  const profileJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url: new URL("/hire-me", siteUrl).toString(),
+    mainEntity: {
+      "@type": "Person",
+      name: siteContent.person.name,
+      jobTitle: siteContent.person.role,
+      email: siteContent.person.email,
+      sameAs: siteContent.socialLinks.map((l) => l.href),
+    },
+  };
+
   return (
     <div className="page-shell">
       <div className="container-shell">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profileJsonLd) }} />
         <header className="max-w-3xl border-b border-line pb-10">
           <p className="eyebrow">For Hiring Managers & Engineering Teams</p>
           <h1 className="mt-4 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
